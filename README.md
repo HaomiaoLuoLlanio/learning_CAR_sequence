@@ -25,7 +25,6 @@ code
 │   │   ├── CARVae_training_loss.png
 │   │   ... # The other figures by running with different configs
 │   ├── inference.ipynb # demo code
-│   ├── inference.py # deprated
 │   ├── model
 │   │   └── vae
 │   │       ... # model params file
@@ -33,7 +32,6 @@ code
 │   ├── trainer.py # VAE training script
 │   └── training.sh # VAE training interface
 ├── inference
-│   ├── __pycache__
 │   │   └── utils.cpython-310.pyc
 │   ├── data
 │   │   ... # augmented data file
