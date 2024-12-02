@@ -18,3 +18,47 @@ data
 └── motif_dataset3
 ```
 The code part is seperated into predict(fine tuning the protein language model), inference(augment the dataset), design(generate the sequence using vae):
+```bash
+code
+├── design
+│   ├── figures
+│   │   ├── CARVae_training_loss.png
+│   │   ... # The other figures by running with different configs
+│   ├── inference.ipynb # demo code
+│   ├── inference.py # deprated
+│   ├── model
+│   │   └── vae
+│   │       ... # model params file
+│   ├── model.py # VAE model definition
+│   ├── trainer.py # VAE training script
+│   └── training.sh # VAE training interface
+├── inference
+│   ├── __pycache__
+│   │   └── utils.cpython-310.pyc
+│   ├── data
+│   │   ... # augmented data file
+│   ├── data_augment.sh 
+│   ├── sequence_augmentation.py
+│   ├── sequence_generation.py
+│   └── utils.py
+├── legacy
+│   ... # from other authors
+├── predict
+│   ├── baseline_1_CNN_LSTM_grid_search_cytotoxicity_1.ipynb # ensemble method to predict
+│   ├── fine_tuning.py 
+│   ├── fine_tuning_class.ipynb
+│   ├── fine_tuning_class_log1p.ipynb # fine tuning proteinBERT
+│   ├── inference
+│   │   ├── proteinbert 
+│   │   │   ... # model params file
+│   │   └── proteinbert_input_encoder.pkl # model tokenizer file
+│   └── protein_bert
+│       └── proteinbert
+│           └── tensorboard # 
+└── protein_bert
+    └── proteinbert
+        └── tensorboard
+
+```
+### Dependency
+python>=3.9, numpy==1.26.4, pandas==2.2.2, tensorflow==2.17.0
