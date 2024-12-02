@@ -35,7 +35,7 @@ class Encoder(K.Model):
         self.encoder_layer = tf.keras.Sequential([
             layers.Input(shape=self.input_size),
             layers.Conv1D(128, 3, activation='relu', padding='same'),
-            #layers.BatchNormalization(),
+            layers.BatchNormalization(),
             #layers.MaxPooling1D(pool_size=2, strides=2, padding='same'),
             layers.MaxPooling1D(pool_size=2, strides=2),
             layers.Conv1D(64, 3, activation='relu', padding='same'),
@@ -43,7 +43,7 @@ class Encoder(K.Model):
             #layers.MaxPooling1D(pool_size=2, strides=2, padding='same'),
             layers.MaxPooling1D(pool_size=2, strides=2),
             layers.Conv1D(32, 3, activation='relu', padding='same'),
-            #layers.BatchNormalization(),
+            layers.BatchNormalization(),
             #layers.MaxPooling1D(pool_size=2, strides=2, padding='same'),
             layers.MaxPooling1D(pool_size=2, strides=2),
             layers.Flatten(),
@@ -74,11 +74,11 @@ class Decoder(K.Model):
             #layers.UpSampling1D(2, padding='same', name='decoder_max1'),
             layers.UpSampling1D(2, name='decoder_max1'),
             layers.Conv1D(64, 3, activation='relu', padding='same', name='decoder_conv_2'),
-            #layers.BatchNormalization(),
+            layers.BatchNormalization(),
             #layers.UpSampling1D(2, padding='same', name='decoder_max2'),
             layers.UpSampling1D(2, name='decoder_max2'),
             layers.Conv1D(128, 3, activation='relu', padding='same', name='decoder_conv_3'),
-            #layers.BatchNormalization(),
+            layers.BatchNormalization(),
             #layers.UpSampling1D(2, padding='same', name='decoder_max3'),
             layers.UpSampling1D(2, name='decoder_max3'),
             #layers.Flatten(),
@@ -103,19 +103,11 @@ class CARVae(K.Model):
         z = z_mean + tf.exp(0.5 * z_log_sigma) * epsilon
         reconstruction = self.vae_decoder(z)
         cross_ent = tf.nn.sigmoid_cross_entropy_with_logits(logits=reconstruction, labels=inputs)
-        logpx_z = tf.reduce_sum(cross_ent, axis=[1, 2])
-        logpz = log_normal_pdf(z, 0.0, 0.0)
-        logqz_x = log_normal_pdf(z, z_mean, z_log_sigma)
-        vaeloss = - tf.reduce_mean(logpx_z + logpz - logqz_x)
-
-        #reconstruction = tf.squeeze(reconstruction, axis=-1)
-        # reconstruction = tf.squeeze(reconstruction)
-        # reconstruction_loss = K.backend.mean(
-        #     K.backend.sum(
-        #         K.losses.binary_crossentropy(inputs, reconstruction), ))
-        # kl_loss = 1 + z_log_sigma - K.backend.square(z_mean) - K.backend.exp(z_log_sigma)
-        # kl_loss = K.backend.sum(kl_loss, axis=-1)
-        # kl_loss *= -0.5
-        # vaeloss = K.backend.mean(reconstruction_loss + kl_loss)
+        # logpx_z = tf.reduce_sum(cross_ent, axis=[1, 2])
+        # logpz = log_normal_pdf(z, 0.0, 0.0)
+        # logqz_x = log_normal_pdf(z, z_mean, z_log_sigma)
+        # vaeloss = - tf.reduce_mean(logpx_z + logpz - logqz_x)
+        kl_loss = - 0.5 * K.backend.sum(1 + z_log_sigma - K.backend.square(z_mean) - K.backend.exp(z_log_sigma), axis=-1)
+        vaeloss = tf.reduce_sum(cross_ent, axis=[1, 2]) + kl_loss
         self.add_loss(vaeloss)
         return reconstruction

@@ -102,7 +102,7 @@ def train(training_set,
     plt.title('Reconstruction Loss')
     plt.ylabel('loss')
     plt.xlabel('No. epoch')
-    #plt.yscale('log')
+    plt.yscale('log')
     plt.legend(['training', 'validation'])
     plt.show()
     plt.savefig('./figures/CARVae_training_loss.png')

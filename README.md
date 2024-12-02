@@ -16,6 +16,7 @@ data
 ├── motif_dataset2
 │   └── 41551_2022_896_MOESM4_ESM (1).xlsx
 └── motif_dataset3
+			# To be added
 ```
 The code part is seperated into predict(fine tuning the protein language model), inference(augment the dataset), design(generate the sequence using vae):
 ```bash
@@ -32,7 +33,6 @@ code
 │   ├── trainer.py # VAE training script
 │   └── training.sh # VAE training interface
 ├── inference
-│   │   └── utils.cpython-310.pyc
 │   ├── data
 │   │   ... # augmented data file
 │   ├── data_augment.sh 
@@ -41,21 +41,16 @@ code
 │   └── utils.py
 ├── legacy
 │   ... # from other authors
-├── predict
-│   ├── baseline_1_CNN_LSTM_grid_search_cytotoxicity_1.ipynb # ensemble method to predict
-│   ├── fine_tuning.py 
-│   ├── fine_tuning_class.ipynb
-│   ├── fine_tuning_class_log1p.ipynb # fine tuning proteinBERT
-│   ├── inference
-│   │   ├── proteinbert 
-│   │   │   ... # model params file
-│   │   └── proteinbert_input_encoder.pkl # model tokenizer file
-│   └── protein_bert
-│       └── proteinbert
-│           └── tensorboard # 
-└── protein_bert
-    └── proteinbert
-        └── tensorboard
+└── predict
+    ├── baseline_1_CNN_LSTM_grid_search_cytotoxicity_1.ipynb # ensemble method to predict
+    ├── fine_tuning.py 
+    ├── fine_tuning_class.ipynb
+    ├── fine_tuning_class_log1p.ipynb # fine tuning proteinBERT
+    ├── inference
+        ├── proteinbert 
+        │   ... # model params file
+        └── proteinbert_input_encoder.pkl # model tokenizer file
+
 
 ```
 ### Dependency

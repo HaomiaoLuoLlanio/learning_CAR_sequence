@@ -6,17 +6,18 @@
 echo "Training VAE for CAR sequence.."
 which python
 
-PHENOTYPE="cytotoxicity class"
+#PHENOTYPE="cytotoxicity scaled class"
+PHENOTYPE="cytotoxicity label"
 TRAIN_SET="../../data/motif_dataset1/science_abq0225_data_s1_to_s3/CAR_sequence.train.csv"
 TEST_SET="../../data/motif_dataset1/science_abq0225_data_s1_to_s3/CAR_sequence.test.csv"
 
-#TRAIN_SET="../inference/data/CAR_sequences_augmented.train.csv"
+#TRAIN_SET="../inference/data/CAR_sequences_augmented_500.train.csv"
 #TEST_SET="../inference/data/CAR_sequences_augmented.test.csv"
 # Training the VAE
-python trainer.py --epochs 10 \
+python trainer.py --epochs 40 \
                   --learning_rate 0.001 \
                   --batch_size 8 \
-                  --max_length 280 \
+                  --max_length 128 \
                   --encoder one-hot \
                   --train_data_dir "$TRAIN_SET" \
                   --test_data_dir "$TEST_SET" \
