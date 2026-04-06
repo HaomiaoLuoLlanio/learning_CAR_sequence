@@ -50,7 +50,7 @@ class Encoder(K.Model):
         ])
         self.mean_layer = layers.Dense(self.latent_dim, name="z_mean")
         self.logvar_layer = layers.Dense(self.latent_dim, name="z_log_var")
-        self.encoder_layer.summary()
+        # self.encoder_layer.summary()
 
     def call(self, inputs, **kwargs):
         x = self.encoder_layer(inputs)
@@ -84,7 +84,7 @@ class Decoder(K.Model):
             #layers.Flatten(),
             layers.Conv1D(aa_length, 3, activation='sigmoid', padding='same', name='output'),
         ])
-        self.decoder_layer.summary()
+        # self.decoder_layer.summary()
 
     def call(self, inputs, **kwargs):
         reconstructed = self.decoder_layer(inputs)
