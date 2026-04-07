@@ -15,7 +15,7 @@ TEST_SET="../../data/motif_dataset1/science_abq0225_data_s1_to_s3/CAR_sequence.t
 #TRAIN_SET="../inference/data/CAR_sequences_augmented_500.train.csv"
 #TEST_SET="../inference/data/CAR_sequences_augmented.test.csv"
 # Training the VAE
-python trainer.py --epochs 200 \
+python trainer.py --epochs 150 \
                   --learning_rate 0.001 \
                   --batch_size 8 \
                   --max_length 128 \
