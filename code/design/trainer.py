@@ -4,9 +4,13 @@ import sys
 import argparse
 
 import numpy as np
+import tensorflow as tf
+
+
 import pandas as pd
 import tensorflow.keras as K
 from matplotlib import pyplot as plt
+
 
 from model import CARVae
 
@@ -109,8 +113,8 @@ def train(training_set,
 
     # Plot the latent space for test dataset
     x_test_encoded = conv_car_vae.vae_encoder.predict(x_test)
-    plt.figure(figure=(10, 6))
-    plt.scatter(x_test_encoded[0][:, 0], x_test_encoded[1][:, 1], c=y_test, cmap='viridis')
+    plt.figure(figsize=(10, 6))
+    plt.scatter(x_test_encoded[0][:, 0], x_test_encoded[0][:, 1], c=y_test, cmap='viridis')
     plt.xlabel("Latent dimension 1")
     plt.ylabel("latent dimension 2")
     plt.colorbar()
@@ -118,8 +122,8 @@ def train(training_set,
 
     # Plot the latent space for train dataset
     x_train_encoded = conv_car_vae.vae_encoder.predict(x_train)
-    plt.figure(figure=(10, 6))
-    plt.scatter(x_train_encoded[0][:, 0], x_train_encoded[1][:, 1], c=y_train, cmap='viridis')
+    plt.figure(figsize=(10, 6))
+    plt.scatter(x_train_encoded[0][:, 0], x_train_encoded[0][:, 1], c=y_train, cmap='viridis')
     plt.xlabel("Latent dimension 1")
     plt.ylabel("latent dimension 2")
     plt.colorbar()

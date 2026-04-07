@@ -19,10 +19,9 @@ class Sampling(layers.Layer):
 
     def call(self, input):
         z_mean, z_log_sigma = input
-        batch = ops.shape(z_mean)[0]
-        dimension = ops.shape(z_mean)[1]
-        epsilon = K.random.normal(shape=(batch, dimension), seed=self.seed_generator)
-        return z_mean + ops.exp(0.5 * z_log_sigma) * epsilon
+        batch, d = tf.shape(z_mean)
+        epsilon = K.random.normal(shape=(batch, d), seed=self.seed_generator)
+        return z_mean + tf.exp(0.5 * z_log_sigma) * epsilon
 
 
 class Encoder(K.Model):
@@ -50,7 +49,7 @@ class Encoder(K.Model):
         ])
         self.mean_layer = layers.Dense(self.latent_dim, name="z_mean")
         self.logvar_layer = layers.Dense(self.latent_dim, name="z_log_var")
-        self.encoder_layer.summary()
+        # self.encoder_layer.summary()
 
     def call(self, inputs, **kwargs):
         x = self.encoder_layer(inputs)
@@ -82,9 +81,9 @@ class Decoder(K.Model):
             #layers.UpSampling1D(2, padding='same', name='decoder_max3'),
             layers.UpSampling1D(2, name='decoder_max3'),
             #layers.Flatten(),
-            layers.Conv1D(aa_length, 3, activation='sigmoid', padding='same', name='output'),
+            layers.Conv1D(aa_length, 3, padding='same', name='output'),
         ])
-        self.decoder_layer.summary()
+        # self.decoder_layer.summary()
 
     def call(self, inputs, **kwargs):
         reconstructed = self.decoder_layer(inputs)
@@ -108,6 +107,6 @@ class CARVae(K.Model):
         # logqz_x = log_normal_pdf(z, z_mean, z_log_sigma)
         # vaeloss = - tf.reduce_mean(logpx_z + logpz - logqz_x)
         kl_loss = - 0.5 * K.backend.sum(1 + z_log_sigma - K.backend.square(z_mean) - K.backend.exp(z_log_sigma), axis=-1)
-        vaeloss = tf.reduce_sum(cross_ent, axis=[1, 2]) + kl_loss
+        vaeloss = tf.reduce_sum(cross_ent, axis=[1, 2]) + 10.0 * kl_loss
         self.add_loss(vaeloss)
         return reconstruction
